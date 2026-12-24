@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Gola-Mola ❤️ | Merry Christmas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+    radial-gradient(circle at top, #174c43, #071b25 75%);
+    font-family: Georgia, serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 25px 0;
+}
+
+.stars {
+    position: fixed;
+    color: #ffe8a3;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from {opacity: .2; transform: scale(.7);}
+    to {opacity: 1; transform: scale(1.3);}
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {transform: translateY(110vh) rotate(360deg);}
+}
+
+.card {
+    width: 91%;
+    max-width: 470px;
+    padding: 30px 22px;
+    text-align: center;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 28px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(0,255,170,.13);
+    z-index: 2;
+    animation: enter 1.5s ease;
+}
+
+@keyframes enter {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.top {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #ffe3a1;
+}
+
+.tree {
+    font-size: 85px;
+    margin: 12px 0;
+    animation: treeGlow 2s infinite alternate;
+}
+
+@keyframes treeGlow {
+    from {filter: drop-shadow(0 0 5px gold);}
+    to {filter: drop-shadow(0 0 25px #ffdc73);}
+}
+
+h1 {
+    font-size: 35px;
+    color: #ffe6a6;
+    margin: 10px 0;
+    text-shadow: 0 0 15px #ffc96b70;
+}
+
+.name {
+    font-size: 30px;
+    color: #ff9fc2;
+    margin: 12px 0;
+    animation: nameGlow 1.8s infinite alternate;
+}
+
+@keyframes nameGlow {
+    from {text-shadow: 0 0 5px pink;}
+    to {text-shadow: 0 0 25px #ff65a5;}
+}
+
+.intro {
+    min-height: 55px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #eee;
+}
+
+.gift {
+    position: relative;
+    width: 120px;
+    height: 100px;
+    margin: 30px auto 20px;
+    cursor: pointer;
+    animation: bounce 1.8s infinite;
+}
+
+.gift-box {
+    position: absolute;
+    width: 100%;
+    height: 72px;
+    bottom: 0;
+    background: #d92e45;
+    border-radius: 5px;
+}
+
+.ribbon {
+    position: absolute;
+    width: 20px;
+    height: 100%;
+    background: #ffd36a;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.lid {
+    position: absolute;
+    width: 112%;
+    height: 25px;
+    left: -6%;
+    top: 15px;
+    background: #f04a5d;
+    border-radius: 6px;
+    transform-origin: left bottom;
+    transition: transform .8s ease;
+    z-index: 2;
+}
+
+.bow {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffd36a;
+    font-size: 35px;
+    z-index: 3;
+}
+
+@keyframes bounce {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-12px);}
+}
+
+.gift.open .lid {
+    transform: rotate(-115deg) translateY(-10px);
+}
+
+.gift.open {
+    animation: none;
+}
+
+.hint {
+    font-size: 14px;
+    color: #ffe4a3;
+    animation: blink 1.2s infinite alternate;
+}
+
+@keyframes blink {
+    from {opacity: .5;}
+    to {opacity: 1;}
+}
+
+button {
+    border: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#e63950,#ff82a1);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff668070;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.letter {
+    display: none;
+    margin-top: 22px;
+    padding: 22px 17px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid #ffe4a355;
+    text-align: left;
+    line-height: 1.9;
+    color: #fff4df;
+    font-size: 16px;
+    min-height: 160px;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #ffcf91;
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+#typed {
+    white-space: pre-wrap;
+}
+
+.cursor {
+    display: inline-block;
+    color: #ffd36a;
+    animation: blink .6s infinite alternate;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #d8d8d8;
+    letter-spacing: 1px;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+
+    <div class="top">A LITTLE CHRISTMAS SURPRISE</div>
+
+    <div class="tree">🎄</div>
+
+    <h1>Merry Christmas!</h1>
+
+    <div class="name">Gola ❤️</div>
+
+    <div class="intro" id="intro"></div>
+
+    <div class="gift" id="gift" onclick="openGift()">
+        <div class="bow">🎀</div>
+        <div class="lid"></div>
+        <div class="gift-box">
+            <div class="ribbon"></div>
+        </div>
+    </div>
+
+    <div class="hint" id="hint">
+        ✨ Something special is waiting for you ✨
+    </div>
+
+    <div class="letter" id="letter">
+        <h2>Dear Gola 💌</h2>
+        <div id="typed"></div><span class="cursor">|</span>
+    </div>
+
+    <div class="footer">
+        MADE WITH LOTS OF CHRISTMAS MAGIC ✨
+    </div>
+
+</div>
+
+<script>
+
+// INTRO TYPING ANIMATION
+const introText =
+"Hey Gola! Anu has a special Christmas surprise for you... ❤️";
+
+let introIndex = 0;
+
+function typeIntro() {
+    if (introIndex < introText.length) {
+        document.getElementById("intro").textContent +=
+        introText.charAt(introIndex);
+
+        introIndex++;
+        setTimeout(typeIntro, 65);
+    }
+}
+
+typeIntro();
+
+
+// GIFT OPEN ANIMATION
+const message = `Hey Gola! ❤️
+
+Merry Christmas! 🎄✨
+
+I hope this Christmas brings you
+lots of happiness, beautiful memories
+and countless reasons to smile.
+
+May your life always be filled with
+happiness, success and positivity. 🌟
+
+Aur haan madam! 😂
+
+Thoda life mein serious ho ja bhayii 
+Neet hai Beteee..... or thoda dieting ho jaye to.....!
+
+Jyada khush mt ho aap ok yaha dhyan do ab......
+
+Mujhe pata hai tu kar sakti hai.
+All the very best for your NEET exam! ❤️
+
+Once again,
+Merry Christmas Gola! 🎅🎁
+
+Keep smiling and keep shining! ✨
+
+Your Christmas surprise sender,
+Anu ❤️`;
+
+let messageIndex = 0;
+let opened = false;
+
+function openGift() {
+
+    if (opened) return;
+    opened = true;
+
+    document.getElementById("gift").classList.add("open");
+
+    document.getElementById("hint").style.display = "none";
+
+    setTimeout(() => {
+
+        document.getElementById("letter").style.display = "block";
+
+        typeMessage();
+
+        launchConfetti();
+
+    }, 900);
+}
+
+function typeMessage() {
+
+    if (messageIndex < message.length) {
+
+        document.getElementById("typed").textContent +=
+        message.charAt(messageIndex);
+
+        messageIndex++;
+
+        setTimeout(typeMessage, 48);
+    }
+}
+
+
+// SNOWFALL
+
+for (let i = 0; i < 65; i++) {
+
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (4 + Math.random() * 7) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(snow);
+}
+
+
+// TWINKLING STARS
+
+for (let i = 0; i < 30; i++) {
+
+    let star = document.createElement("div");
+
+    star.className = "stars";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    document.body.appendChild(star);
+}
+
+
+// CONFETTI
+
+function launchConfetti() {
+
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let pieces = [];
+
+    for (let i = 0; i < 110; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 7 + 3,
+            speed: Math.random() * 4 + 2
+        });
+    }
+
+    let frame = 0;
+
+    function animate() {
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+
+            ctx.fillStyle = ["#ffd166","#ff6b9d","#ffffff","#70e1b5"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+
+            p.y += p.speed;
+            p.x += Math.sin(p.y / 25);
+
+        });
+
+        frame++;
+
+        if (frame < 180) {
+            requestAnimationFrame(animate);
+        }
+    }
+
+    animate();
+}
+
+</script>
+
+</body>
+</html>
